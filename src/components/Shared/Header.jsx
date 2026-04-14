@@ -97,28 +97,29 @@ export default function Header({ onToggleSidebar }) {
             onClose={() => setNotifAnchor(null)}
             anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
             transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-            PaperProps={{ sx: { borderRadius: '12px', width: 360, maxHeight: 440, boxShadow: '0 20px 40px rgba(0,0,0,0.12)' } }}
+            PaperProps={{ sx: { borderRadius: '12px', width: 340, boxShadow: '0 20px 40px rgba(0,0,0,0.12)' } }}
           >
-            <Box sx={{ px: 2.5, py: 1.5, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Typography sx={{ fontWeight: 700, fontSize: '0.95rem' }}>Notifications</Typography>
-              <Chip label={`${activeCount} active`} size="small" color="error" variant="outlined" sx={{ height: 22 }} />
+            <Box sx={{ height: 400, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+            <Box sx={{ px: 2, py: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+              <Typography sx={{ fontWeight: 700, fontSize: '0.85rem' }}>Notifications</Typography>
+              <Chip label={`${activeCount} active`} size="small" color="error" variant="outlined" sx={{ height: 20, fontSize: '0.65rem' }} />
             </Box>
             <Divider />
 
             {recentAlerts.length > 0 ? (
-              <List sx={{ py: 0 }}>
-                {recentAlerts.map((a) => (
+              <List sx={{ py: 0, overflow: 'auto', flex: 1, '&::-webkit-scrollbar': { display: 'none' }, scrollbarWidth: 'none' }}>
+                {recentAlerts.slice(0, 5).map((a) => (
                   <ListItemButton
                     key={a.id}
                     onClick={() => { toggleAlert(a.id); }}
-                    sx={{ px: 2.5, py: 1.2, borderBottom: '1px solid', borderColor: 'divider', '&:last-child': { borderBottom: 'none' } }}
+                    sx={{ px: 2, py: 0.6, borderBottom: '1px solid', borderColor: 'divider', '&:last-child': { borderBottom: 'none' } }}
                   >
                     <FiberManualRecord sx={{ fontSize: 8, color: SEVERITY_COLOR[a.severity], mr: 1.5, flexShrink: 0 }} />
                     <ListItemText
                       primary={a.message}
                       secondary={`${a.severity} · ${a.timestamp}`}
-                      primaryTypographyProps={{ fontSize: '0.82rem', fontWeight: 500, noWrap: true }}
-                      secondaryTypographyProps={{ fontSize: '0.7rem' }}
+                      primaryTypographyProps={{ fontSize: '0.75rem', fontWeight: 500, noWrap: true }}
+                      secondaryTypographyProps={{ fontSize: '0.65rem' }}
                     />
                     <IconButton size="small" sx={{ ml: 1, flexShrink: 0 }}>
                       <CheckCircle sx={{ fontSize: 16, color: 'success.main' }} />
@@ -133,11 +134,12 @@ export default function Header({ onToggleSidebar }) {
             )}
 
             <Divider />
-            <Box sx={{ p: 1.5, textAlign: 'center' }}>
+            <Box sx={{ p: 0.8, textAlign: 'center', flexShrink: 0 }}>
               <Button size="small" onClick={() => { navigate('/alerts'); setNotifAnchor(null); }}
-                sx={{ fontSize: '0.78rem', fontWeight: 600 }}>
+                sx={{ fontSize: '0.7rem', fontWeight: 600 }}>
                 View All Alerts
               </Button>
+            </Box>
             </Box>
           </Popover>
 
