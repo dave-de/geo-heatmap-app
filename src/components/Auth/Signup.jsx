@@ -15,7 +15,6 @@ export default function Signup() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('user');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -32,7 +31,7 @@ export default function Signup() {
     }
     setLoading(true);
     setTimeout(() => {
-      const result = signup(name, email, password, role);
+      const result = signup(name, email, password, 'user');
       if (result.success) {
         showToast('Account created successfully!', 'success');
         navigate('/overview');
@@ -131,15 +130,6 @@ export default function Signup() {
               }}
               sx={{ mb: 2 }}
             />
-
-            <Typography variant="subtitle2" sx={{ mb: 0.8, fontWeight: 600, color: 'text.primary' }}>Role</Typography>
-            <TextField
-              select value={role} onChange={(e) => setRole(e.target.value)}
-              sx={{ mb: 2.5 }}
-            >
-              <MenuItem value="user">User</MenuItem>
-              <MenuItem value="admin">Admin</MenuItem>
-            </TextField>
 
             <Button fullWidth variant="contained" type="submit" disabled={loading} endIcon={!loading && <ArrowForward />}
               sx={{ py: 1.2, fontSize: '0.88rem' }}>
