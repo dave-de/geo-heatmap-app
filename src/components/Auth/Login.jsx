@@ -88,7 +88,7 @@ export default function Login() {
 
       {/* Right Auth - 40% */}
       <Box sx={{ flex: '0 0 40%', bgcolor: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 4 }}>
-        <Paper elevation={0} sx={{ width: '100%', maxWidth: 380, border: '1px solid', borderColor: 'divider', p: 3 }}>
+        <Paper elevation={0} sx={{ width: '100%', maxWidth: 380, border: '1px solid', borderColor: '#e2e8f0', borderRadius: '16px', boxShadow: '0 12px 40px rgba(0,0,0,0.15)', p: 3 }}>
           <Typography sx={{ fontSize: '1.5rem', fontWeight: 600, mb: 0.5 }}>Welcome back</Typography>
           <Typography sx={{ fontSize: '0.85rem', color: 'text.secondary', mb: 2.5 }}>Sign in to your account to continue</Typography>
 
@@ -99,7 +99,6 @@ export default function Login() {
             <TextField
               value={email} onChange={(e) => setEmail(e.target.value)}
               placeholder="name@company.com" required type="email"
-              InputProps={{ startAdornment: <InputAdornment position="start"><Email sx={{ fontSize: 18, color: 'text.secondary' }} /></InputAdornment> }}
               sx={{ mb: 2 }}
             />
 
@@ -109,7 +108,6 @@ export default function Login() {
               placeholder="Enter your password" required
               type={showPassword ? 'text' : 'password'}
               InputProps={{
-                startAdornment: <InputAdornment position="start"><Lock sx={{ fontSize: 18, color: 'text.secondary' }} /></InputAdornment>,
                 endAdornment: (
                   <InputAdornment position="end">
                     <IconButton size="small" onClick={() => setShowPassword(!showPassword)}>
